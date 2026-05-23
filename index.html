@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenLife - Saúde Integrada</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🌿 GreenLife</h1>
+            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="#inicio" onclick="mostrarPagina('inicio')">Início</a>
+                <a href="#suporte" onclick="mostrarPagina('suporte')">Suporte</a>
+            </nav>
+            <!-- Botão de Login no canto superior esquerdo -->
+            <div class="login-topo" id="loginTopo">
+                <button class="btn-login-topo" id="btnAbrirLogin">
+                    <span>🔐</span> Entrar
+                </button>
+            </div>
+            <!-- Botão Admin (aparece após login admin) -->
+            <div class="admin-panel-topo" id="adminPanelTopo" style="display: none;">
+                <button class="btn-admin" id="btnAlternarPainel">
+                    <span>🔄</span> Alternar Painel
+                </button>
+                <button class="btn-logout-topo" id="btnLogout">
+                    <span>🚪</span> Sair
+                </button>
+            </div>
+            <!-- Botão de Sair normal (aparece após login normal) -->
+            <div class="login-topo" id="logoutTopoNormal" style="display: none;">
+                <button class="btn-logout-topo" id="btnLogoutNormal">
+                    <span>🚪</span> Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Página Inicial -->
+        <div id="pagina-inicio" class="pagina-ativa">
+            <section class="hero-grafico">
+                <div class="container">
+                    <div class="hero-grafico-content">
+                        <div class="hero-text">
+                            <h2>Bem-vindo à GreenLife Saúde</h2>
+                            <p class="descricao-destaque">🌱 Uma plataforma que conecta médicos e pacientes de forma simples, rápida e humanizada. Aqui, a comunicação flui para um atendimento mais eficiente e acolhedor.</p>
+                            <div class="stats-resumo">
+                                <div class="stat-item">
+                                    <span class="stat-numero">+120.000</span>
+                                    <span class="stat-label">Médicos parceiros</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-numero">5.570</span>
+                                    <span class="stat-label">Municípios atendidos</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-container">
+                            <div class="grafico-container">
+                                <div class="grafico-titulo">📊 Distribuição de Médicos por Região</div>
+                                <canvas id="pizzaMedicos" width="400" height="400"></canvas>
+                            </div>
+                            
+                            <div class="lista-regioes">
+                                <h3>Médicos por Região</h3>
+                                <ul class="regioes-lista" id="listaRegioes">
+                                    <li class="regiao-item norte-item" data-index="0">
+                                        <span class="regiao-cor norte-cor"></span>
+                                        <span class="regiao-nome">Norte</span>
+                                        <span class="regiao-total">14.500 médicos</span>
+                                    </li>
+                                    <li class="regiao-item nordeste-item" data-index="1">
+                                        <span class="regiao-cor nordeste-cor"></span>
+                                        <span class="regiao-nome">Nordeste</span>
+                                        <span class="regiao-total">25.800 médicos</span>
+                                    </li>
+                                    <li class="regiao-item centro-item" data-index="2">
+                                        <span class="regiao-cor centro-cor"></span>
+                                        <span class="regiao-nome">Centro-Oeste</span>
+                                        <span class="regiao-total">18.200 médicos</span>
+                                    </li>
+                                    <li class="regiao-item sudeste-item" data-index="3">
+                                        <span class="regiao-cor sudeste-cor"></span>
+                                        <span class="regiao-nome">Sudeste</span>
+                                        <span class="regiao-total">45.200 médicos</span>
+                                    </li>
+                                    <li class="regiao-item sul-item" data-index="4">
+                                        <span class="regiao-cor sul-cor"></span>
+                                        <span class="regiao-nome">Sul</span>
+                                        <span class="regiao-total">19.800 médicos</span>
+                                    </li>
+                                </ul>
+                                <div class="total-geral">
+                                    <span>Total de médicos:</span>
+                                    <strong>123.500</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="suporte" class="section-suporte">
+                <div class="container">
+                    <h2 class="section-title">Atendimento e Suporte</h2>
+                    <div class="suporte-grid">
+                        <div class="suporte-card">
+                            <div class="icone">📞</div>
+                            <h3>Telefone</h3>
+                            <p>(11) 4002-8922</p>
+                            <small>Segunda a Sexta, 9h às 18h</small>
+                        </div>
+                        <div class="suporte-card">
+                            <div class="icone">✉️</div>
+                            <h3>E-mail</h3>
+                            <p>contato@greenlife.com</p>
+                            <small>Respondemos em até 24h</small>
+                        </div>
+                        <div class="suporte-card">
+                            <div class="icone">💬</div>
+                            <h3>Chat Online</h3>
+                            <p>Atendimento instantâneo</p>
+                            <button class="btn-chat">Iniciar Chat</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Interface do Paciente -->
+        <div id="pagina-paciente" class="pagina-paciente" style="display: none;">
+            <div class="dashboard-paciente">
+                <div class="paciente-header">
+                    <div class="paciente-avatar">👤</div>
+                    <div class="paciente-info">
+                        <h2>Olá, <span id="pacienteNome"></span></h2>
+                        <p>Bem-vindo(a) à sua área de saúde</p>
+                        <p class="regiao-info" id="pacienteRegiao"></p>
+                    </div>
+                </div>
+
+                <div class="paciente-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-info">
+                            <h3>Consultas</h3>
+                            <span class="stat-number" id="totalConsultas">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3>Pendentes</h3>
+                            <span class="stat-number" id="totalPendentes">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>Confirmadas</h3>
+                            <span class="stat-number" id="totalConfirmadas">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solicitar Consulta -->
+                <div class="paciente-marcar-consulta">
+                    <h3>📝 Solicitar Nova Consulta</h3>
+                    <div class="form-consulta">
+                        <div class="form-row">
+                            <div class="form-group-consulta">
+                                <label>Especialidade</label>
+                                <select id="selectEspecialidade">
+                                    <option value="">Selecione...</option>
+                                    <option value="Cardiologia">Cardiologia</option>
+                                    <option value="Clínico Geral">Clínico Geral</option>
+                                    <option value="Dermatologia">Dermatologia</option>
+                                    <option value="Ginecologia">Ginecologia</option>
+                                    <option value="Ortopedia">Ortopedia</option>
+                                    <option value="Pediatria">Pediatria</option>
+                                </select>
+                            </div>
+                            <div class="form-group-consulta">
+                                <label>Período preferencial</label>
+                                <select id="consultaPeriodo">
+                                    <option value="">Selecione...</option>
+                                    <option value="Manhã">Manhã (08h às 12h)</option>
+                                    <option value="Tarde">Tarde (14h às 18h)</option>
+                                </select>
+                            </div>
+                            <div class="form-group-consulta">
+                                <label>Médico</label>
+                                <select id="consultaMedico">
+                                    <option value="">Selecione primeiro a especialidade</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-marcar-consulta" id="btnMarcarConsulta">Solicitar Consulta</button>
+                    </div>
+                </div>
+
+                <div class="paciente-consultas">
+                    <h3>📋 Minhas Consultas</h3>
+                    <div id="listaConsultas" class="tabela-consultas">
+                        <div class="sem-consultas">Nenhuma consulta solicitada</div>
+                    </div>
+                </div>
+
+                <div class="paciente-mensagens">
+                    <h3>💬 Últimas Mensagens</h3>
+                    <div class="mensagem-item">
+                        <div class="mensagem-remetente">GreenLife Saúde</div>
+                        <div class="mensagem-texto">Bem-vindo à plataforma! Solicite sua primeira consulta.</div>
+                        <div class="mensagem-data">Hoje</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interface do Profissional -->
+        <div id="pagina-profissional" class="pagina-profissional" style="display: none;">
+            <div class="dashboard-profissional">
+                <div class="profissional-header">
+                    <div class="profissional-avatar">👨‍⚕️</div>
+                    <div class="profissional-info">
+                        <h2>Olá, Dr(a). <span id="profissionalNome"></span></h2>
+                        <p>Bem-vindo(a) à sua agenda profissional</p>
+                        <div class="registro-info" id="profissionalRegistro"></div>
+                        <div class="registro-info" id="profissionalRegiao"></div>
+                    </div>
+                </div>
+
+                <div class="profissional-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <h3>Pendentes</h3>
+                            <span class="stat-number" id="solicitacoesPendentes">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3>Confirmadas</h3>
+                            <span class="stat-number" id="consultasConfirmadas">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>Total de Pacientes</h3>
+                            <span class="stat-number" id="totalPacientes">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profissional-agenda">
+                    <h3>📆 Solicitações Pendentes</h3>
+                    <div id="listaPendentesProfissional" class="tabela-agenda">
+                        <div class="sem-consultas">Nenhuma solicitação pendente</div>
+                    </div>
+                </div>
+
+                <div class="profissional-agenda">
+                    <h3>✅ Consultas Confirmadas</h3>
+                    <div id="listaConfirmadasProfissional" class="tabela-agenda">
+                        <div class="sem-consultas">Nenhuma consulta confirmada</div>
+                    </div>
+                </div>
+
+                <div class="profissional-pacientes">
+                    <h3>👥 Meus Pacientes</h3>
+                    <div id="listaPacientesProfissional" class="lista-pacientes">
+                        <div class="sem-pacientes">Nenhum paciente ainda</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <p>&copy; 2026 GreenLife - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <!-- Modal de Login / Cadastro -->
+    <div id="modalLogin" class="modal-login">
+        <div class="modal-content-login">
+            <div class="modal-header-login">
+                <div class="abas-login">
+                    <button class="aba-btn active" data-aba="entrar">Entrar</button>
+                    <button class="aba-btn" data-aba="cadastrar">Cadastrar</button>
+                </div>
+                <button class="btn-fechar" id="btnFecharModal">&times;</button>
+            </div>
+            
+            <!-- Formulário de Entrar -->
+            <div id="aba-entrar" class="aba-conteudo active">
+                <div class="modal-body-login">
+                    <form id="formLogin">
+                        <div class="input-group-login">
+                            <label>E-mail</label>
+                            <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="input-group-login">
+                            <label>Senha</label>
+                            <input type="password" id="loginSenha" placeholder="••••••" required>
+                        </div>
+                        <button type="submit" class="btn-submit-login">Entrar</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Formulário de Cadastrar -->
+            <div id="aba-cadastrar" class="aba-conteudo">
+                <div class="modal-body-login">
+                    <form id="formCadastro">
+                        <div class="input-group-login">
+                            <label>Nome completo</label>
+                            <input type="text" id="cadNome" placeholder="Digite seu nome completo" required>
+                        </div>
+                        <div class="input-group-login">
+                            <label>E-mail</label>
+                            <input type="email" id="cadEmail" placeholder="seu@email.com" required>
+                        </div>
+                        <div class="input-group-login">
+                            <label>Senha</label>
+                            <input type="password" id="cadSenha" placeholder="••••••" required>
+                        </div>
+                        <div class="input-group-login">
+                            <label>Confirmar senha</label>
+                            <input type="password" id="cadConfirmarSenha" placeholder="••••••" required>
+                        </div>
+                        <div class="input-group-login">
+                            <label>Região</label>
+                            <select id="cadRegiao" class="select-tipo" required>
+                                <option value="">Selecione sua região</option>
+                                <option value="Norte">Norte</option>
+                                <option value="Nordeste">Nordeste</option>
+                                <option value="Centro-Oeste">Centro-Oeste</option>
+                                <option value="Sudeste">Sudeste</option>
+                                <option value="Sul">Sul</option>
+                            </select>
+                        </div>
+                        <div class="input-group-login">
+                            <label>Tipo de conta</label>
+                            <select id="cadTipoConta" class="select-tipo">
+                                <option value="paciente">Paciente</option>
+                                <option value="profissional">Profissional de Saúde</option>
+                            </select>
+                        </div>
+                        <div id="campoProfissional" style="display: none;">
+                            <div class="input-group-login">
+                                <label>Registro Profissional (CRM/CRN/CRP)</label>
+                                <input type="text" id="cadRegistro" placeholder="Ex: CRM 123456">
+                            </div>
+                            <div class="input-group-login">
+                                <label>Especialidade</label>
+                                <input type="text" id="cadEspecialidade" placeholder="Ex: Cardiologia">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit-login">Criar conta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação com Data (para o médico) -->
+    <div id="modalConfirmarConsulta" class="modal-login">
+        <div class="modal-content-login">
+            <div class="modal-header-login">
+                <h2>Confirmar Consulta</h2>
+                <button class="btn-fechar" id="btnFecharModalConfirmar">&times;</button>
+            </div>
+            <div class="modal-body-login">
+                <div class="confirmar-info">
+                    <p><strong>Paciente:</strong> <span id="confirmarPacienteNome"></span></p>
+                    <p><strong>Especialidade:</strong> <span id="confirmarEspecialidade"></span></p>
+                    <p><strong>Período escolhido:</strong> <span id="confirmarPeriodoPref"></span></p>
+                    <div class="input-group-login">
+                        <label>Definir data da consulta:</label>
+                        <input type="date" id="confirmarData" required>
+                    </div>
+                    <div class="input-group-login">
+                        <label>Definir horário (disponíveis para o período):</label>
+                        <select id="confirmarHorario" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <button class="btn-submit-login" id="btnConfirmarData">Confirmar Consulta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Segunda Confirmação -->
+    <div id="modalSegundaConfirmacao" class="modal-login">
+        <div class="modal-content-login">
+            <div class="modal-header-login">
+                <h2>⚠️ Confirmar Agendamento</h2>
+                <button class="btn-fechar" id="btnFecharSegundaConfirmacao">&times;</button>
+            </div>
+            <div class="modal-body-login">
+                <div class="confirmar-info">
+                    <p>Você está prestes a <strong>confirmar</strong> a consulta com os seguintes dados:</p>
+                    <div class="dados-confirmacao">
+                        <p><strong>Paciente:</strong> <span id="segundaConfPaciente"></span></p>
+                        <p><strong>Data:</strong> <span id="segundaConfData"></span></p>
+                        <p><strong>Horário:</strong> <span id="segundaConfHorario"></span></p>
+                    </div>
+                    <p>Tem certeza que deseja confirmar esta consulta?</p>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn-submit-login" id="btnConfirmarFinal" style="background: #2d6a2d;">✅ Sim, Confirmar</button>
+                        <button class="btn-recusar" id="btnCancelarConfirmacao" style="background: #dc3545;">❌ Não, Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    // URL da API Node.js
+    const API_URL = 'http://localhost:3000/api';
+    
+    // Dados do gráfico
+    const regioes = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul'];
+    const medicos = [14500, 25800, 18200, 45200, 19800];
+    const cores = ['#4ade80', '#22c55e', '#16a34a', '#15803d', '#14532d'];
+    
+    // Criar gráfico de pizza
+    const ctx = document.getElementById('pizzaMedicos').getContext('2d');
+    const pizzaChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: regioes,
+            datasets: [{
+                data: medicos,
+                backgroundColor: cores,
+                borderColor: '#ffffff',
+                borderWidth: 3,
+                hoverOffset: 15
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#ffffff', font: { size: 12 }, padding: 15 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.raw || 0;
+                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                            const percentagem = ((value / total) * 100).toFixed(1);
+                            return `${label}: ${value.toLocaleString('pt-BR')} médicos (${percentagem}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    
+    // Efeito hover nas regiões
+    const itensLista = document.querySelectorAll('.regiao-item');
+    itensLista.forEach((item) => {
+        const index = parseInt(item.getAttribute('data-index'));
+        item.addEventListener('mouseenter', () => {
+            pizzaChart.setActiveElements([{ datasetIndex: 0, index: index }]);
+            pizzaChart.update();
+            item.style.transform = 'translateX(5px)';
+            item.style.backgroundColor = 'rgba(255, 255, 255, 0.15)';
+        });
+        item.addEventListener('mouseleave', () => {
+            pizzaChart.setActiveElements([]);
+            pizzaChart.update();
+            item.style.transform = 'translateX(0)';
+            item.style.backgroundColor = 'transparent';
+        });
+    });
+    
+    // Horários disponíveis
+    const horariosManha = ['08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30'];
+    const horariosTarde = ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'];
+    
+    // Variáveis globais
+    let usuarioLogado = null;
+    let solicitacaoPendenteConfirmacao = null;
+    let dadosConfirmacaoTemp = null;
+    
+    // Médicos disponíveis por especialidade
+    const medicosDisponiveis = {
+        'Cardiologia': ['Dra. Ana Oliveira', 'Dr. Roberto Santos', 'Dra. Carla Lima'],
+        'Clínico Geral': ['Dr. Admin Silva', 'Dra. Fernanda Costa', 'Dr. Paulo Rocha'],
+        'Dermatologia': ['Dra. Beatriz Souza', 'Dr. Ricardo Alves', 'Dra. Camila Torres'],
+        'Ginecologia': ['Dra. Patricia Mendes', 'Dra. Andreia Lima', 'Dra. Vanessa Castro'],
+        'Ortopedia': ['Dr. Mario Andrade', 'Dra. Luciana Ferreira', 'Dr. Eduardo Dias'],
+        'Pediatria': ['Dra. Juliana Martins', 'Dr. Alexandre Pires', 'Dra. Renata Oliveira']
+    };
+    
+    // Mostrar campo profissional
+    const tipoContaSelect = document.getElementById('cadTipoConta');
+    const campoProfissional = document.getElementById('campoProfissional');
+    
+    tipoContaSelect?.addEventListener('change', function() {
+        campoProfissional.style.display = this.value === 'profissional' ? 'block' : 'none';
+    });
+    
+    // Atualizar médicos conforme especialidade
+    const selectEspecialidade = document.getElementById('selectEspecialidade');
+    const selectMedico = document.getElementById('consultaMedico');
+    
+    if (selectEspecialidade) {
+        selectEspecialidade.addEventListener('change', function() {
+            const especialidade = this.value;
+            selectMedico.innerHTML = '<option value="">Selecione um médico</option>';
+            
+            if (especialidade && medicosDisponiveis[especialidade]) {
+                medicosDisponiveis[especialidade].forEach(medico => {
+                    const option = document.createElement('option');
+                    option.value = medico;
+                    option.textContent = medico;
+                    selectMedico.appendChild(option);
+                });
+            }
+        });
+    }
+    
+    // Modais
+    const modal = document.getElementById('modalLogin');
+    const modalConfirmar = document.getElementById('modalConfirmarConsulta');
+    const modalSegundaConfirmacao = document.getElementById('modalSegundaConfirmacao');
+    const btnAbrir = document.getElementById('btnAbrirLogin');
+    const btnFechar = document.getElementById('btnFecharModal');
+    const btnFecharModalConfirmar = document.getElementById('btnFecharModalConfirmar');
+    const btnFecharSegundaConfirmacao = document.getElementById('btnFecharSegundaConfirmacao');
+    const btnCancelarConfirmacao = document.getElementById('btnCancelarConfirmacao');
+    
+    btnAbrir.addEventListener('click', () => modal.style.display = 'flex');
+    btnFechar.addEventListener('click', () => modal.style.display = 'none');
+    btnFecharModalConfirmar?.addEventListener('click', () => modalConfirmar.style.display = 'none');
+    btnFecharSegundaConfirmacao?.addEventListener('click', () => modalSegundaConfirmacao.style.display = 'none');
+    btnCancelarConfirmacao?.addEventListener('click', () => modalSegundaConfirmacao.style.display = 'none');
+    
+    window.addEventListener('click', (e) => { 
+        if (e.target === modal) modal.style.display = 'none';
+        if (e.target === modalConfirmar) modalConfirmar.style.display = 'none';
+        if (e.target === modalSegundaConfirmacao) modalSegundaConfirmacao.style.display = 'none';
+    });
+    
+    // Alternar abas do modal
+    const abas = document.querySelectorAll('.aba-btn');
+    const conteudos = document.querySelectorAll('.aba-conteudo');
+    
+    abas.forEach(aba => {
+        aba.addEventListener('click', () => {
+            const abaId = aba.getAttribute('data-aba');
+            abas.forEach(a => a.classList.remove('active'));
+            conteudos.forEach(c => c.classList.remove('active'));
+            aba.classList.add('active');
+            document.getElementById(`aba-${abaId}`).classList.add('active');
+        });
+    });
+    
+    // Funções auxiliares
+    function formatarData(dataStr) {
+        if (!dataStr) return 'Aguardando';
+        const data = new Date(dataStr);
+        return data.toLocaleDateString('pt-BR');
+    }
+    
+    // ============ FUNÇÕES DE API (NODE.JS) ============
+    
+    async function fazerCadastro(dados) {
+        try {
+            const response = await fetch(`${API_URL}/cadastro`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Erro no cadastro:', error);
+            return { erro: 'Erro de conexão com o servidor' };
+        }
+    }
+    
+    async function fazerLogin(email, senha) {
+        try {
+            const response = await fetch(`${API_URL}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, senha })
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Erro no login:', error);
+            return { erro: 'Erro de conexão com o servidor' };
+        }
+    }
+    
+    async function solicitarConsulta(dados) {
+        try {
+            const response = await fetch(`${API_URL}/solicitar-consulta`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dados)
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Erro na solicitação:', error);
+            return { erro: 'Erro de conexão com o servidor' };
+        }
+    }
+    
+    async function buscarConsultasPaciente(email) {
+        try {
+            const response = await fetch(`${API_URL}/minhas-consultas/${encodeURIComponent(email)}`);
+            return await response.json();
+        } catch (error) {
+            console.error('Erro ao buscar consultas:', error);
+            return [];
+        }
+    }
+    
+    async function buscarConsultasProfissional(medico) {
+        try {
+            const response = await fetch(`${API_URL}/consultas-profissional/${encodeURIComponent(medico)}`);
+            return await response.json();
+        } catch (error) {
+            console.error('Erro ao buscar consultas:', error);
+            return { pendentes: [], confirmadas: [] };
+        }
+    }
+    
+    async function confirmarConsulta(id, data, horario) {
+        try {
+            const response = await fetch(`${API_URL}/confirmar-consulta/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ data, horario })
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Erro na confirmação:', error);
+            return { erro: 'Erro de conexão' };
+        }
+    }
+    
+    async function cancelarConsultaAPI(id) {
+        try {
+            const response = await fetch(`${API_URL}/cancelar-consulta/${id}`, {
+                method: 'DELETE'
+            });
+            return await response.json();
+        } catch (error) {
+            console.error('Erro ao cancelar:', error);
+            return { erro: 'Erro de conexão' };
+        }
+    }
+    
+    // ============ FUNÇÕES DE INTERFACE ============
+    
+    function atualizarInterfaceAposLogin() {
+        const loginTopo = document.getElementById('loginTopo');
+        const logoutTopoNormal = document.getElementById('logoutTopoNormal');
+        const adminPanelTopo = document.getElementById('adminPanelTopo');
+        const navLinks = document.getElementById('navLinks');
+        const footer = document.getElementById('footer');
+        
+        loginTopo.style.display = 'none';
+        footer.style.display = 'none';
+        navLinks.style.display = 'none';
+        
+        if (usuarioLogado && usuarioLogado.email === 'admin@greenlife.com') {
+            adminPanelTopo.style.display = 'flex';
+            logoutTopoNormal.style.display = 'none';
+            document.getElementById('pagina-inicio').style.display = 'none';
+            document.getElementById('pagina-paciente').style.display = 'block';
+            document.getElementById('pagina-profissional').style.display = 'none';
+            carregarPainelPaciente();
+        } else if (usuarioLogado && usuarioLogado.tipo === 'paciente') {
+            adminPanelTopo.style.display = 'none';
+            logoutTopoNormal.style.display = 'block';
+            document.getElementById('pagina-inicio').style.display = 'none';
+            document.getElementById('pagina-paciente').style.display = 'block';
+            document.getElementById('pagina-profissional').style.display = 'none';
+            carregarPainelPaciente();
+        } else if (usuarioLogado && usuarioLogado.tipo === 'profissional') {
+            adminPanelTopo.style.display = 'none';
+            logoutTopoNormal.style.display = 'block';
+            document.getElementById('pagina-inicio').style.display = 'none';
+            document.getElementById('pagina-paciente').style.display = 'none';
+            document.getElementById('pagina-profissional').style.display = 'block';
+            carregarPainelProfissional();
+        }
+    }
+    
+    async function carregarPainelPaciente() {
+        document.getElementById('pacienteNome').textContent = usuarioLogado.nome;
+        document.getElementById('pacienteRegiao').innerHTML = `📍 Região: ${usuarioLogado.regiao}`;
+        
+        const consultasPaciente = await buscarConsultasPaciente(usuarioLogado.email);
+        const pendentes = consultasPaciente.filter(c => c.status === 'pendente');
+        const confirmadas = consultasPaciente.filter(c => c.status === 'confirmada');
+        
+        document.getElementById('totalConsultas').textContent = consultasPaciente.length;
+        document.getElementById('totalPendentes').textContent = pendentes.length;
+        document.getElementById('totalConfirmadas').textContent = confirmadas.length;
+        
+        const listaConsultasDiv = document.getElementById('listaConsultas');
+        if (consultasPaciente.length === 0) {
+            listaConsultasDiv.innerHTML = '<div class="sem-consultas">Nenhuma consulta solicitada</div>';
+        } else {
+            listaConsultasDiv.innerHTML = consultasPaciente.map(consulta => `
+                <div class="consulta-item">
+                    <div class="consulta-data">${consulta.data ? formatarData(consulta.data) + ' - ' + consulta.horario : 'Aguardando definição'}</div>
+                    <div class="consulta-medico">${consulta.medico} - ${consulta.especialidade}</div>
+                    <div class="consulta-status ${consulta.status === 'confirmada' ? 'confirmada' : 'pendente'}">
+                        ${consulta.status === 'confirmada' ? '✅ Confirmada' : '⏳ Aguardando confirmação'}
+                    </div>
+                    ${consulta.status === 'confirmada' ? `<button class="btn-cancelar" onclick="cancelarConsulta(${consulta.id})">❌ Cancelar Consulta</button>` : ''}
+                </div>
+            `).join('');
+        }
+    }
+    
+    async function carregarPainelProfissional() {
+        document.getElementById('profissionalNome').textContent = usuarioLogado.nome.split(' ')[0];
+        document.getElementById('profissionalRegistro').innerHTML = `📜 ${usuarioLogado.registro} | ${usuarioLogado.especialidade}`;
+        document.getElementById('profissionalRegiao').innerHTML = `📍 Região: ${usuarioLogado.regiao}`;
+        
+        const dados = await buscarConsultasProfissional(usuarioLogado.nome);
+        const pendentes = dados.pendentes || [];
+        const confirmadas = dados.confirmadas || [];
+        
+        document.getElementById('solicitacoesPendentes').textContent = pendentes.length;
+        document.getElementById('consultasConfirmadas').textContent = confirmadas.length;
+        document.getElementById('totalPacientes').textContent = [...new Set(confirmadas.map(c => c.paciente_nome))].length;
+        
+        const listaPendentesDiv = document.getElementById('listaPendentesProfissional');
+        if (pendentes.length === 0) {
+            listaPendentesDiv.innerHTML = '<div class="sem-consultas">Nenhuma solicitação pendente</div>';
+        } else {
+            listaPendentesDiv.innerHTML = pendentes.map(consulta => `
+                <div class="agenda-item">
+                    <div class="agenda-horario">Período: ${consulta.periodo_pref}</div>
+                    <div class="agenda-paciente">${consulta.paciente_nome}</div>
+                    <button class="btn-confirmar" onclick="abrirModalConfirmar(${consulta.id})">✅ Confirmar</button>
+                    <button class="btn-recusar" onclick="recusarConsulta(${consulta.id})">❌ Recusar</button>
+                </div>
+            `).join('');
+        }
+        
+        const listaConfirmadasDiv = document.getElementById('listaConfirmadasProfissional');
+        if (confirmadas.length === 0) {
+            listaConfirmadasDiv.innerHTML = '<div class="sem-consultas">Nenhuma consulta confirmada</div>';
+        } else {
+            listaConfirmadasDiv.innerHTML = confirmadas.map(consulta => `
+                <div class="agenda-item">
+                    <div class="agenda-horario">${consulta.data_formatada} - ${consulta.horario}</div>
+                    <div class="agenda-paciente">${consulta.paciente_nome}</div>
+                    <div class="agenda-status confirmado">Confirmada</div>
+                </div>
+            `).join('');
+        }
+        
+        const pacientesUnicos = [...new Map(confirmadas.map(c => [c.paciente_nome, { nome: c.paciente_nome, email: c.paciente_email }])).values()];
+        const listaPacientesDiv = document.getElementById('listaPacientesProfissional');
+        if (pacientesUnicos.length === 0) {
+            listaPacientesDiv.innerHTML = '<div class="sem-pacientes">Nenhum paciente ainda</div>';
+        } else {
+            listaPacientesDiv.innerHTML = pacientesUnicos.map(paciente => `
+                <div class="paciente-item">
+                    <div class="paciente-nome">${paciente.nome}</div>
+                    <div class="paciente-horario">${paciente.email}</div>
+                    <button class="btn-prontuario" onclick="alert('Prontuário de ${paciente.nome} (em desenvolvimento)')">Ver Prontuário</button>
+                </div>
+            `).join('');
+        }
+    }
+    
+    function atualizarHorariosPorPeriodo(periodo) {
+        const selectHorario = document.getElementById('confirmarHorario');
+        selectHorario.innerHTML = '<option value="">Selecione...</option>';
+        const horarios = periodo === 'Manhã' ? horariosManha : horariosTarde;
+        horarios.forEach(horario => {
+            const option = document.createElement('option');
+            option.value = horario;
+            option.textContent = horario;
+            selectHorario.appendChild(option);
+        });
+    }
+    
+    window.abrirModalConfirmar = function(id) {
+        buscarConsultasProfissional(usuarioLogado.nome).then(dados => {
+            const consulta = dados.pendentes?.find(c => c.id === id);
+            if (consulta) {
+                solicitacaoPendenteConfirmacao = consulta;
+                document.getElementById('confirmarPacienteNome').textContent = consulta.paciente_nome;
+                document.getElementById('confirmarEspecialidade').textContent = consulta.especialidade;
+                document.getElementById('confirmarPeriodoPref').textContent = consulta.periodo_pref;
+                document.getElementById('confirmarData').value = '';
+                atualizarHorariosPorPeriodo(consulta.periodo_pref);
+                modalConfirmar.style.display = 'flex';
+            }
+        });
+    };
+    
+    document.getElementById('btnConfirmarData')?.addEventListener('click', () => {
+        const data = document.getElementById('confirmarData').value;
+        const horario = document.getElementById('confirmarHorario').value;
+        
+        if (!data || !horario) {
+            alert('Por favor, defina a data e horário da consulta!');
+            return;
+        }
+        
+        if (solicitacaoPendenteConfirmacao) {
+            dadosConfirmacaoTemp = {
+                consultaId: solicitacaoPendenteConfirmacao.id,
+                data: data,
+                horario: horario,
+                pacienteNome: solicitacaoPendenteConfirmacao.paciente_nome
+            };
+            
+            document.getElementById('segundaConfPaciente').textContent = dadosConfirmacaoTemp.pacienteNome;
+            document.getElementById('segundaConfData').textContent = formatarData(data);
+            document.getElementById('segundaConfHorario').textContent = horario;
+            
+            modalConfirmar.style.display = 'none';
+            modalSegundaConfirmacao.style.display = 'flex';
+        }
+    });
+    
+    document.getElementById('btnConfirmarFinal')?.addEventListener('click', async () => {
+        if (dadosConfirmacaoTemp) {
+            const resultado = await confirmarConsulta(
+                dadosConfirmacaoTemp.consultaId,
+                dadosConfirmacaoTemp.data,
+                dadosConfirmacaoTemp.horario
+            );
+            
+            if (resultado.mensagem) {
+                await carregarPainelProfissional();
+                modalSegundaConfirmacao.style.display = 'none';
+                alert(`Consulta de ${dadosConfirmacaoTemp.pacienteNome} confirmada para ${formatarData(dadosConfirmacaoTemp.data)} às ${dadosConfirmacaoTemp.horario}!`);
+                dadosConfirmacaoTemp = null;
+                solicitacaoPendenteConfirmacao = null;
+            } else {
+                alert(resultado.erro || 'Erro ao confirmar consulta');
+            }
+        }
+    });
+    
+    window.cancelarConsulta = async function(id) {
+        if (confirm('Tem certeza que deseja cancelar esta consulta?')) {
+            const resultado = await cancelarConsultaAPI(id);
+            if (resultado.mensagem) {
+                await carregarPainelPaciente();
+                alert('Consulta cancelada com sucesso!');
+            } else {
+                alert(resultado.erro || 'Erro ao cancelar consulta');
+            }
+        }
+    };
+    
+    window.recusarConsulta = async function(id) {
+        if (confirm('Tem certeza que deseja recusar esta solicitação?')) {
+            const resultado = await cancelarConsultaAPI(id);
+            if (resultado.mensagem) {
+                await carregarPainelProfissional();
+                alert('Solicitação recusada!');
+            } else {
+                alert(resultado.erro || 'Erro ao recusar');
+            }
+        }
+    };
+    
+    // ============ EVENTOS DOS FORMULÁRIOS ============
+    
+    // Login
+    document.getElementById('formLogin')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const senha = document.getElementById('loginSenha').value;
+        
+        const resultado = await fazerLogin(email, senha);
+        
+        if (resultado.mensagem === 'Login realizado com sucesso') {
+            usuarioLogado = resultado.usuario;
+            atualizarInterfaceAposLogin();
+            modal.style.display = 'none';
+            document.getElementById('formLogin').reset();
+        } else {
+            alert(resultado.erro || 'E-mail ou senha incorretos!');
+        }
+    });
+    
+    // Cadastro
+    document.getElementById('formCadastro')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nome = document.getElementById('cadNome').value;
+        const email = document.getElementById('cadEmail').value;
+        const senha = document.getElementById('cadSenha').value;
+        const confirmar = document.getElementById('cadConfirmarSenha').value;
+        const tipo = document.getElementById('cadTipoConta').value;
+        const regiao = document.getElementById('cadRegiao').value;
+        
+        if (!regiao) {
+            alert('Por favor, selecione sua região!');
+            return;
+        }
+        
+        if (senha !== confirmar) {
+            alert('As senhas não coincidem!');
+            return;
+        }
+        
+        const dadosCadastro = { nome, email, senha, tipo, regiao };
+        if (tipo === 'profissional') {
+            dadosCadastro.registro = document.getElementById('cadRegistro').value;
+            dadosCadastro.especialidade = document.getElementById('cadEspecialidade').value;
+            if (!dadosCadastro.registro || !dadosCadastro.especialidade) {
+                alert('Preencha todos os campos do profissional!');
+                return;
+            }
+        }
+        
+        const resultado = await fazerCadastro(dadosCadastro);
+        
+        if (resultado.mensagem === 'Cadastro realizado com sucesso') {
+            alert('Cadastro realizado com sucesso! Faça login.');
+            document.querySelector('.aba-btn[data-aba="entrar"]').click();
+            document.getElementById('formCadastro').reset();
+            campoProfissional.style.display = 'none';
+        } else {
+            alert(resultado.erro || 'Erro ao cadastrar!');
+        }
+    });
+    
+    // Solicitar Consulta
+    document.getElementById('btnMarcarConsulta')?.addEventListener('click', async () => {
+        const especialidade = document.getElementById('selectEspecialidade').value;
+        const periodoPref = document.getElementById('consultaPeriodo').value;
+        const medico = document.getElementById('consultaMedico').value;
+        
+        if (!especialidade || !periodoPref || !medico) {
+            alert('Preencha todos os campos!');
+            return;
+        }
+        
+        const dados = {
+            paciente_email: usuarioLogado.email,
+            paciente_nome: usuarioLogado.nome,
+            medico: medico,
+            especialidade: especialidade,
+            periodo_pref: periodoPref
+        };
+        
+        const resultado = await solicitarConsulta(dados);
+        
+        if (resultado.mensagem === 'Solicitação enviada com sucesso') {
+            await carregarPainelPaciente();
+            document.getElementById('selectEspecialidade').value = '';
+            document.getElementById('consultaPeriodo').value = '';
+            selectMedico.innerHTML = '<option value="">Selecione primeiro a especialidade</option>';
+            alert(`Solicitação enviada para ${medico}!`);
+        } else {
+            alert(resultado.erro || 'Erro ao solicitar consulta!');
+        }
+    });
+    
+    // Logout
+    document.getElementById('btnLogoutNormal')?.addEventListener('click', () => {
+        usuarioLogado = null;
+        document.getElementById('loginTopo').style.display = 'block';
+        document.getElementById('logoutTopoNormal').style.display = 'none';
+        document.getElementById('adminPanelTopo').style.display = 'none';
+        document.getElementById('navLinks').style.display = 'flex';
+        document.getElementById('footer').style.display = 'block';
+        document.getElementById('pagina-inicio').style.display = 'block';
+        document.getElementById('pagina-paciente').style.display = 'none';
+        document.getElementById('pagina-profissional').style.display = 'none';
+    });
+    
+    document.getElementById('btnLogout')?.addEventListener('click', () => {
+        usuarioLogado = null;
+        document.getElementById('loginTopo').style.display = 'block';
+        document.getElementById('logoutTopoNormal').style.display = 'none';
+        document.getElementById('adminPanelTopo').style.display = 'none';
+        document.getElementById('navLinks').style.display = 'flex';
+        document.getElementById('footer').style.display = 'block';
+        document.getElementById('pagina-inicio').style.display = 'block';
+        document.getElementById('pagina-paciente').style.display = 'none';
+        document.getElementById('pagina-profissional').style.display = 'none';
+    });
+    
+    // Alternar painel (Admin)
+    document.getElementById('btnAlternarPainel')?.addEventListener('click', async () => {
+        const pacientePanel = document.getElementById('pagina-paciente');
+        const profissionalPanel = document.getElementById('pagina-profissional');
+        
+        if (pacientePanel.style.display === 'block') {
+            pacientePanel.style.display = 'none';
+            profissionalPanel.style.display = 'block';
+            const adminComoMedico = {
+                nome: "Dr. Admin Silva",
+                email: "admin@greenlife.com",
+                tipo: "profissional",
+                regiao: "Sudeste",
+                registro: "CRM-ADMIN-001",
+                especialidade: "Clínico Geral"
+            };
+            const oldUser = usuarioLogado;
+            usuarioLogado = adminComoMedico;
+            await carregarPainelProfissional();
+            usuarioLogado = oldUser;
+        } else {
+            profissionalPanel.style.display = 'none';
+            pacientePanel.style.display = 'block';
+            await carregarPainelPaciente();
+        }
+    });
+    
+    // Botão chat
+    document.querySelector('.btn-chat')?.addEventListener('click', () => alert('Chat GreenLife: Em breve disponível 24h!'));
+    
+    function mostrarPagina(pagina) {
+        document.getElementById('pagina-inicio').style.display = pagina === 'inicio' ? 'block' : 'none';
+    }
+</script>
+</body>
+</html>
